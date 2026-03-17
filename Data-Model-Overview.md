@@ -9,7 +9,8 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 
 ## Core Entities
 
-- cases
+
+- [[cases table]]
 - case_documents
 - case_document_chunks
 - case_document_extractions
