@@ -20,7 +20,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[case_documents table]]
 - [[case_document_chunks table]]
 - [[case_documents_content table]]
-- case_document_extractions
+- [[case_document_extractions table]]
 - case_extract_runs
 - case_decision_runs
 - policy_decisions
