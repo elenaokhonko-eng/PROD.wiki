@@ -1,0 +1,38 @@
+# Data Model Overview
+
+## Purpose
+This section explains the core database structure of GuideBuoy.
+
+The system is centered around a **case lifecycle**, from intake → evidence → extraction → decision → reporting.
+
+---
+
+## Core Entities
+
+- cases
+- case_documents
+- case_document_chunks
+- case_document_extractions
+- case_extract_runs
+- case_decision_runs
+- policy_decisions
+- regulatory_clauses
+
+---
+
+## Data Flow (High Level)
+
+1. Case is created
+2. Documents are uploaded
+3. Documents are chunked
+4. Extraction runs process evidence
+5. Decision runs evaluate eligibility/strength
+6. Reports are generated
+
+---
+
+## Important Notes
+
+- The database is designed for **AI-driven workflows**
+- Most tables support **multi-stage processing**
+- JSON fields are used for flexible AI outputs
