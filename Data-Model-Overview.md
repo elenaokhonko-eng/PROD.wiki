@@ -15,6 +15,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[case_intake table]]
 - [[case_events table]]
 - [[case_extract_runs table]]
+- [[case_validation_runs table]]
 - [[case_documents]]
 - case_document_chunks
 - case_document_extractions
