@@ -26,6 +26,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[public_decisions table]]
 - [[v_latest_validation view]]
 - [[v_latest_validation_run view]]
+- [[regulatory_documents table]]
 - case_decision_runs
 - policy_decisions
 - regulatory_clauses
