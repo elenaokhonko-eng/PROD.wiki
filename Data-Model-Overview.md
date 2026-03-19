@@ -29,6 +29,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[regulatory_documents table]]
 - [[regulatory_clauses table]]
 - [[case_outcomes table]]
+- [[decision_sources_inbox table]]
 - case_decision_runs
 - policy_decisions
 - regulatory_clauses
