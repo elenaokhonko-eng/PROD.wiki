@@ -31,6 +31,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[case_outcomes table]]
 - [[decision_sources_inbox table]]
 - [[reports table]]
+- [[Edge Function ‐ backfill_embeddings_v1]]
 
 ---
 
