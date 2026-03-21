@@ -33,6 +33,8 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[reports table]]
 - [[backfill_embeddings_v1]]
 - [[evidence_processed_v2]]
+- [[run_case_extract_v3]]
+- [[run_case_decision_v1]]
 
 ---
 
