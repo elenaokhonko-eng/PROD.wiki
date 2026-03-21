@@ -1,8 +1,8 @@
-# Edge Function - `run_case_extract_v1`
+# Edge Function - `run_case_extract_v3`
 
 ## Purpose
 
-`run_case_extract_v1` builds a structured case extraction from case data, intake data, narratives, and document-derived evidence.
+`run_case_extract_v3` builds a structured case extraction from case data, intake data, narratives, and document-derived evidence.
 
 It is designed to:
 
