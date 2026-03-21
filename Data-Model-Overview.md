@@ -37,6 +37,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[run_case_decision_v1]]
 - [[tier‐0 narrative generator]]
 - [[run_report_selfserve_v1]]
+- [[decision_url_inbox]]
 
 ---
 
