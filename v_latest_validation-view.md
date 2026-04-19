@@ -1,161 +1,48 @@
 # v_latest_validation view
 
 ## Purpose
-The `v_latest_validation` view provides the most recent validation result for each case.
 
-It simplifies access to validation state by returning:
-→ the latest validation run per case  
-
-This avoids querying historical validation records.
+`v_latest_validation` is a **read-only projection** over `case_validation_runs` so callers do not each re-implement “pick the latest row” logic.
 
 ---
 
-## Key Concept
+## Deployed definition (important)
 
-Validation is iterative.
+In the current migration snapshot, the view is defined as:
 
-A case may have multiple validation runs over time:
-- initial extraction validation
-- re-validation after user input
-- re-validation after corrections
+```sql
+SELECT DISTINCT ON (extract_run_id) …
+FROM case_validation_runs
+ORDER BY extract_run_id, created_at DESC;
+```
 
-This view selects:
-→ the **latest validation record per case**
+So the grain is **one row per `extract_run_id`**, not one row per `case_id`.
 
----
-
-## What It Contains
-
-- `id` — validation run ID
-- `case_id`
-- `extract_run_id`
-- `intake_id`
+- A case can have **many** extract runs over time; each extract run has **at most one** validation row (enforced by `UNIQUE (extract_run_id)` on `case_validation_runs`).
+- To answer “what validation applies to the extract the **latest decision** used?”, join through that decision’s `extract_run_id` (same lineage as `get_case_eligibility` / `run_report_selfserve_v1`), not only `case_id`.
 
 ---
 
-### Validation Outputs
-- `missing_fields`
-- `ambiguities`
-- `questions_to_user`
-- `validation_summary`
+## Relationship to `v_latest_validation_run`
+
+Today **`v_latest_validation` and `v_latest_validation_run` are identical** in SQL. The duplicate exists so product semantics can diverge later (e.g. “state” vs “debug run”) without breaking callers. Until they differ, treat both as **latest validation per extract run**.
 
 ---
 
-### Status
-- `status`
-- `is_valid`
-- `error_message`
+## Columns
+
+Mirrors `case_validation_runs`: `id`, `case_id`, `extract_run_id`, `intake_id`, `missing_fields`, `ambiguities`, `questions_to_user`, `validation_summary`, `status`, `source`, `model_name`, `prompt_version`, `schema_version`, `is_valid`, `raw_output`, `error_message`, `created_at`.
 
 ---
 
-### Metadata
-- `source`
-- `model_name`
-- `prompt_version`
-- `schema_version`
-- `raw_output`
-- `created_at`
+## Usage
+
+- **UI / gating tied to a known extract** — safe to read this view keyed by `extract_run_id`.
+- **Forensics** — use base table `case_validation_runs` for full history.
 
 ---
 
-## How It Is Built
+## Risks
 
-This view likely:
-
-1. partitions by `case_id`
-2. orders by `created_at DESC`
-3. selects the latest row
-
-Typical implementation:
-- window function (ROW_NUMBER / RANK)
-- or MAX(created_at) join
-
----
-
-## How It Is Used
-
-This view is used for:
-
-### 1. UI
-- showing current validation state
-- displaying questions to user
-- highlighting missing fields
-
----
-
-### 2. Workflow Control
-- determining if a case can proceed
-- gating next steps in pipeline
-
----
-
-### 3. Edge Functions
-- avoiding duplicate validations
-- reading current state quickly
-
----
-
-## Relationship to Other Tables
-
-- `case_validation_runs` → full history
-- `v_latest_validation` → current state
-
-This is a **projection over validation history**.
-
----
-
-## Design Significance
-
-This view enables:
-
-- **simple access to current state**
-- **clean UI logic**
-- **efficient workflow checks**
-
-Without this:
-→ every consumer must implement “latest record” logic  
-
----
-
-## Important Pattern
-
-This is a **state view over an event log**.
-
-- table = history (append-only)
-- view = current state (latest snapshot)
-
----
-
-## Risks / Things to Watch
-
-- incorrect “latest” selection logic
-- ties on `created_at`
-- stale data if view not refreshed properly
-- confusion between history vs current state
-
----
-
-## Recommendation
-
-Ensure the view enforces:
-
-- deterministic latest record selection
-- one row per `case_id`
-
-Example strategies:
-- ROW_NUMBER() = 1
-- DISTINCT ON (Postgres)
-
----
-
-## Big Picture
-
-This is part of your:
-
-→ **State Layer**
-
-Pipeline becomes:
-
-validation_runs (history)
-→ **v_latest_validation (current state)**
-→ UI / workflow / decision logic
+- Misinterpreting grain as **per case** will hide older extract validations for the same `case_id`.
+- `raw_output` may contain PII — retention and access control matter.

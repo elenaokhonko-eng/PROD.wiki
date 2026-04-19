@@ -5,6 +5,12 @@ This wiki explains how our Supabase backend, Edge Functions, and AI pipelines ar
 
 ---
 
+## Data schema & audit model
+
+For **design principles**, table relationships, validation-view grain, and what is deployed vs roadmap, see [[GuideBuoy Data Schema Reference]] on this wiki (kept in sync with `supabase/migrations` in the PROD repo).
+
+---
+
 ## Source of Truth
 
 The backend is now managed via Git:

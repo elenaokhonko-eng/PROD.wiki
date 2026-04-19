@@ -1,104 +1,35 @@
 # v_latest_validation_run view
 
 ## Purpose
-The `v_latest_validation_run` view returns the latest validation run for each case.
 
-It provides a simplified way to read the current validation status without scanning all historical validation records.
-
----
-
-## Key Concept
-
-Validation runs are historical records.
-
-This view gives:
-- the latest run
-- the latest status
-- the latest missing fields / ambiguities / user questions
-
-It is a convenience layer for operational use.
+`v_latest_validation_run` is documented as a **convenience projection** for the most recent validation row tied to an **extraction run**, including `raw_output` and errors — useful for QA and internal tooling.
 
 ---
 
-## What It Contains
+## Deployed definition (current)
 
-### Identity / Links
-- `id`
-- `case_id`
-- `extract_run_id`
-- `intake_id`
+In the checked-in migration, this view is **the same** as [[v_latest validation view]]:
 
----
+- `DISTINCT ON (extract_run_id) … ORDER BY extract_run_id, created_at DESC` over `case_validation_runs`.
 
-### Validation Results
-- `missing_fields`
-- `ambiguities`
-- `questions_to_user`
-- `validation_summary`
+So both views currently return **one row per `extract_run_id`**, with identical columns.
 
 ---
 
-### Status
-- `status`
-- `is_valid`
-- `error_message`
+## Intended future differentiation (non-binding)
+
+Product intent may eventually split:
+
+| View | Possible future intent |
+|------|-------------------------|
+| `v_latest_validation` | Stable “state” for orchestration / UI |
+| `v_latest_validation_run` | Full fidelity including experimental runs |
+
+Until a migration changes the definitions, **do not rely on them being different**.
 
 ---
 
-### Metadata
-- `source`
-- `model_name`
-- `prompt_version`
-- `schema_version`
-- `raw_output`
-- `created_at`
+## Usage notes
 
----
-
-## How It Is Used
-
-This view is used for:
-
-1. showing current validation state in the UI
-2. determining whether a case can proceed
-3. deciding whether user clarification is required
-4. simplifying workflow checks in backend logic
-
----
-
-## Relationship to Other Tables
-
-- `case_validation_runs` → full history
-- `v_latest_validation_run` → latest/current record
-
-This is a projection over validation history.
-
----
-
-## Design Significance
-
-This view enables:
-
-- **simple “latest state” access**
-- **clean workflow logic**
-- **fewer repeated joins / ranking queries**
-
----
-
-## Important Pattern
-
-This is a read model.
-
-- write to `case_validation_runs`
-- read current state from `v_latest_validation_run`
-
-Do not treat the view as the source history.
-
----
-
-## Risks / Things to Watch
-
-- ties in latest-record selection
-- confusion with other similarly named latest-validation views
-- duplicate logic across views
-- unclear rule for “latest”
+- Prefer **`extract_run_id`** from the decision or extract you are reasoning about, then look up the matching row in this view (or use `case_validation_runs` directly).
+- Not a substitute for the append-only history table when auditing “what changed over time?”.

@@ -28,6 +28,12 @@ That enables:
 
 ---
 
+## Deployed vs roadmap
+
+The **production** table (see `supabase/migrations/*_remote_schema.sql`) currently stores: `id`, `document_id`, `clause_ref`, `clause_type`, `title`, `text_content`, `source_ref`, `created_at`, `embedding`. Richer clause metadata (structured `conditions` / `exceptions`, applicability windows, etc.) may be added later — treat such fields as **roadmap** until they appear in a migration. Narrative in [[GuideBuoy Data Schema Reference]] §1 describes this split explicitly.
+
+---
+
 ## Core Fields
 
 ### Identity

@@ -5,6 +5,8 @@ This section explains the core database structure of GuideBuoy.
 
 The system is centered around a **case lifecycle**, from intake → evidence → extraction → decision → reporting.
 
+**Start here for architecture + governance:** [[GuideBuoy Data Schema Reference]] — design principles, pipeline boundaries, and **schema truth** notes (what is deployed vs roadmap).
+
 ---
 
 ## Core Entities
@@ -16,6 +18,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[case_events table]]
 - [[case_extract_runs table]]
 - [[case_validation_runs table]]
+- [[case_decision_runs table]]
 - [[case_entitlements table]]
 - [[case_documents table]]
 - [[case_document_chunks table]]
@@ -30,6 +33,7 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - [[regulatory_clauses table]]
 - [[case_outcomes table]]
 - [[decision_sources_inbox table]]
+- [[user_entitlements table]]
 - [[reports table]]
 - [[backfill_embeddings_v1]]
 - [[evidence_processed_v2]]
@@ -57,3 +61,5 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 - The database is designed for **AI-driven workflows**
 - Most tables support **multi-stage processing**
 - JSON fields are used for flexible AI outputs
+- **Ground truth & learning** (`case_outcomes`, external precedents) are isolated from the **live** eligibility path — see [[GuideBuoy Data Schema Reference]] §0–§2.11
+- **`v_latest_validation`** views are keyed by **`extract_run_id`**, not `case_id` — see [[v_latest validation view]]
