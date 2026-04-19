@@ -143,4 +143,4 @@ Add **grey placeholder prompts** on the first narrative field to improve first-p
 
 - [[GuideBuoy Data Schema Reference]] — audit principles, view grains, table roles.
 - [[Data Model Overview]] — entity index.
-- [[run case extract v3]], [[run report selfserve v1]], [[tier‐0 narrative generator]], [[backfill embeddings v1]].
+- [[run case extract v3]], [[run report selfserve v1]], [[tier‐0 narrative generator]], [[backfill embeddings v1]], [[evidence_processed_v2]].
