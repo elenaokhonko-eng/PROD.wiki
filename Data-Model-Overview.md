@@ -7,6 +7,8 @@ The system is centered around a **case lifecycle**, from intake → evidence →
 
 **Start here for architecture + governance:** [[GuideBuoy Data Schema Reference]] — design principles, pipeline boundaries, and **schema truth** notes (what is deployed vs roadmap).
 
+**Frontend (Elena) handover:** [[Frontend Integration Handover]] — which Edge Functions to call, which tables to read for gaps / documents / tier‑0 / paid report, and entitlement RPCs.
+
 ---
 
 ## Core Entities

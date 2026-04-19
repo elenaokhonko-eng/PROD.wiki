@@ -4,6 +4,8 @@ This page is the **normative architecture narrative** for GuideBuoy’s Postgres
 
 **Related wiki pages:** [[Data Model Overview]], per-table pages (e.g. [[cases table]]), and edge function pages ([[run_case_decision v1]], [[run_report_selfserve v1]], [[gemini-task]] / document pipeline, etc.).
 
+**Frontend integration (what to wire in the app):** [[Frontend Integration Handover]] — co-founder walkthrough mapped to Edge Function names, tables, RPC gates, and recording links.
+
 ---
 
 ## 0. Scope & design principles
